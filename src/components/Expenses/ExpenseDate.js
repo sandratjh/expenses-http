@@ -9,7 +9,7 @@ const ExpenseDate = (props) => {
     return (
         <div>
             <div>{month}</div>
-            <div>{day}</div>
+            <div>{day}</div>cd
             <div>{year}</div>
         </div>
     );

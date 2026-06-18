@@ -45,8 +45,27 @@ const App = () => {
         setShowError(false)
     }
 
-    const addExpenseHandler = (expense) => {
-        setExpenses((previousExpenses) => [expense, ...previousExpenses]);
+    const addExpenseHandler = async (expense) => {
+        try {
+            const response = await fetch('http://localhost:3005/expense', {
+                method: 'POST',
+                body: JSON.stringify(expense),
+                headers: {
+                    'Content-Type' : 'application/json'
+                    }
+            })
+            const responseData = await response.json()
+            if (!response.ok) {
+                throw new Error('Failed saving data')
+            }
+            setExpenses([expense, ...expenses])
+        } catch (error) {
+            setError({
+                title: 'An error occured!',
+                message: 'Failed saving expenses data, please try again.'
+            })
+            setShowError(true)
+        }
     };
 
     return (
